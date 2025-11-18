@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRESH VENT - 프리미엄 애슬레저 컬렉션</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .collection-section {
+            padding: 3rem 0;
+            margin: 2rem 0;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #666;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-code {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-colors {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .color-swatch {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+        }
+
+        .fabric-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .fabric-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .fabric-details {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .fit-selector {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .fit-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .fit-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .fit-btn:hover, .fit-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .size-chart {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .size-table th, .size-table td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .size-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .development-points {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .dev-point {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .dev-point h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .color-ivory { background-color: #F5F5DC; }
+        .color-black { background-color: #000000; }
+        .color-beige { background-color: #F5F5DC; }
+        .color-white { background-color: #FFFFFF; border-color: #333; }
+        .color-metal { background-color: #8C8C8C; }
+        .color-blue { background-color: #4169E1; }
+        .color-gray { background-color: #808080; }
+        .color-khaki { background-color: #F0E68C; }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .fit-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">FRESH VENT</div>
+            <div class="tagline">프리미엄 애슬레저 & 아웃도어 컬렉션</div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-item active" data-category="all">전체</div>
+                <div class="nav-item" data-category="athleisure">ATHLEISURE</div>
+                <div class="nav-item" data-category="outdoor">OUTDOOR RESORT</div>
+                <div class="nav-item" data-category="casual">CASUAL COMMUTE</div>
+                <div class="nav-item" data-category="active">ACTIVE OUTDOOR</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- ATHLEISURE ACTIVE WELLNESS 섹션 -->
+        <section class="collection-section" id="athleisure">
+            <div class="section-header">
+                <h2 class="section-title">ATHLEISURE ACTIVE WELLNESS</h2>
+                <p class="section-subtitle">편안함과 스타일을 동시에 만족하는 애슬레저 컬렉션</p>
+            </div>
+
+            <div class="development-points">
+                <h3>개발 포인트</h3>
+                <div class="dev-point">
+                    <h4>1. 과제 진단 → 개발 방향</h4>
+                    <p>• 폴리에스터 94%, 스판덱스 6%를 "Megagram"으로 무김과 드레이프기 증대 → 형태감이 무너짐 실루엣 개선</p>
+                    <p>• 중량감 낮추기: 173G → 135G으로 경량화 달성</p>
+                </div>
+                <div class="dev-point">
+                    <h4>2. 와샤 소재 적용</h4>
+                    <p>• 프리미엄하고 은은한 광(세미 매트) 구현</p>
+                    <p>• 여성스러운 잔립 소재로 형태감 개선</p>
+                    <p>• 신축성이 좋고 가벼운 원단으로 활동성 극대화</p>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">👕</div>
+                    <div class="product-name">프레시벤트 여성 경량 우븐 트레이닝 자켓 셋업</div>
+                    <div class="product-code">DW-TRTP91</div>
+                    <div class="product-colors">
+                        <div class="color-swatch color-ivory" title="Ivory"></div>
+                        <div class="color-swatch color-black" title="Black"></div>
+                    </div>
+                    <div class="fabric-info">
+                        <div class="fabric-title">소재 특징</div>
+                        <div class="fabric-details">신축성 뛰어난 가볍고 하늘하늘한 원단<br>폴리에스터 86%, 스판덱스 14%</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">👕</div>
+                    <div class="product-name">프레시벤트 여성 와샤 우븐 트레이닝 반팔 셋업</div>
+                    <div class="product-code">DW-TRTB96</div>
+                    <div class="product-colors">
+                        <div class="color-swatch color-white" title="White"></div>
+                        <div class="color-swatch color-beige" title="Beige"></div>
+                        <div class="color-swatch color-black" title="Black"></div>
+                    </div>
+                    <div class="fabric-info">
+                        <div class="fabric-title">와샤 소재</div>
+                        <div class="fabric-details">프리미엄하고 은은한 광(세미 매트)<br>여성스러운 잔립 소재</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🎽</div>
+                    <div class="product-name">프레시벤트 여성 와샤 우븐 트레이닝 베스트 셋업</div>
+                    <div class="product-code">DW-TRTP97</div>
+                    <div class="product-colors">
+                        <div class="color-swatch color-blue" title="Blue"></div>
+                        <div class="color-swatch color-beige" title="Beige"></div>
+                    </div>
+                    <div class="fabric-info">
+                        <div class="fabric-title">경량 소재</div>
+                        <div class="fabric-details">형태감이 잘 잡히는 여성스러운 라인감</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🩳</div>
+                    <div class="product-name">프레시벤트 여성 경량 우븐 트레이닝 반팔 쇼츠 셋업</div>
+                    <div class="product-code">DW-TR93, TB92</div>
+                    <div class="product-colors">
+                        <div class="color-swatch color-ivory" title="Ivory"></div>
+                        <div class="color-swatch color-metal" title="Metal"></div>
+                        <div class="color-swatch color-black" title="Black"></div>
+                    </div>
+                    <div class="fabric-info">
+                        <div class="fabric-title">올 시즌</div>
+                        <div class="fabric-details">가볍고 활동적인 여름 컬렉션</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTDOOR RESORT 섹션 -->
+        <section class="collection-section" id="outdoor">
+            <div class="section-header">
+                <h2 class="section-title">OUTDOOR RESORT PREMIUM</h2>
+                <p class="section-subtitle">고프코어, 아웃도어 무드에서 프리미엄하게 개발</p>
+            </div>
+
+            <div class="development-points">
+                <div class="dev-point">
+                    <h4>개발 포인트</h4>
+                    <p>• 고프코어, 아웃도어 무드에서 프리미엄하게 디벨롭</p>
+                    <p>• 와샤 소재 → 프리미엄하고 은은한 광(세미 매트) 여성스러운 잔립 소재</p>
+                    <p>• 신축성이 좋고 가볍고 하늘하늘한 원단 + 형태감이 잘 잡힐 수 있도록 개발</p>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-name">여성 스트레치 우븐 트레이닝 크롭 후드 자켓 셋업</div>
+                    <div class="product-code">DW-TRTP43</div>
+                    <div class="product-colors">
+                        <div class="color-swatch color-khaki" title="Khaki"></div>
+                        <div class="color-swatch color-ivory" title="Ivory"></div>
+                        <div class="color-swatch color-black" title="Black"></div>
+                    </div>
+                    <div class="fabric-info">
+                        <div class="fabric-title">세련된 테일러드 룩</div>
+                        <div class="fabric-details">기능성이 만나 탄생한 클래식 디자인</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-name">여성 스트레치 우븐 트레이닝 크롭 후드 아노락 셋업</div>
+                    <div class="product-code">DW-TRTP44</div>
+                    <div class="product-colors">
+                        <div class="color-swatch color-khaki" title="Khaki"></div>
+                        <div class="color-swatch color-ivory" title="Ivory"></div>
+                        <div class="color-swatch color-black" title="Black"></div>
+                    </div>
+                    <div class="fabric-info">
+                        <div class="fabric-title">"우븐같은 니트, 니트같은 우븐"</div>
+                        <div class="fabric-details">중량감 낮추기: 173G → 135G</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FIT 구성 섹션 -->
+        <section class="collection-section">
+            <div class="section-header">
+                <h2 class="section-title">FIT 구성 단계화</h2>
+                <p class="section-subtitle">다양한 체형과 스타일에 맞는 핏 선택</p>
+            </div>
+
+            <div class="fit-selector">
+                <h3>핏 카테고리 선택</h3>
+                <div class="fit-buttons">
+                    <button class="fit-btn active" data-fit="regular">REGULAR</button>
+                    <button class="fit-btn" data-fit="slim">SLIM</button>
+                    <button class="fit-btn" data-fit="wide">WIDE</button>
+                    <button class="fit-btn" data-fit="semi-wide">SEMI WIDE</button>
+                    <button class="fit-btn" data-fit="tapered">TAPERED</button>
+                    <button class="fit-btn" data-fit="straight">STRAIGHT</button>
+                    <button class="fit-btn" data-fit="flare">FLARE</button>
+                    <button class="fit-btn" data-fit="parachute">PARACHUTE</button>
+                    <button class="fit-btn" data-fit="barrel">BARREL LEG</button>
+                </div>
+            </div>
+
+            <div id="fit-details" class="fit-details">
+                <div class="size-chart">
+                    <h3>사이즈 차트 (여성 NEW 테이퍼드)</h3>
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>사이즈</th>
+                                <th>허리둘레</th>
+                                <th>허벅지</th>
+                                <th>총길이</th>
+                                <th>밑단</th>
+                                <th>무릎</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>S</td>
+                                <td>68</td>
+                                <td>94.5</td>
+                                <td>84</td>
+                                <td>35</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>M</td>
+                                <td>70</td>
+                                <td>96</td>
+                                <td>86</td>
+                                <td>37</td>
+                                <td>47</td>
+                            </tr>
+                            <tr>
+                                <td>L</td>
+                                <td>72</td>
+                                <td>98</td>
+                                <td>88</td>
+                                <td>39</td>
+                                <td>49</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 특별 기능 하이라이트 -->
+        <section class="feature-highlight">
+            <h2>핵심 기술 & 혁신</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>🏃‍♀️ 테이퍼드 "업자핏"</h3>
+                    <p>기능 테이퍼드의 업그레이드 뚜두부한 무드의 엣 여성 상에서 상어 보이는 업자 실루엣으로 리뉴</p>
+                </div>
+                <div class="feature-item">
+                    <h3>💧 와샤 소재</h3>
+                    <p>프리미엄하고 은은한 광(세미 매트) 여성스러운 잔립 소재로 형태감 향상</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⚖️ 경량화</h3>
+                    <p>173G에서 135G으로 대폭 경량화하여 활동성 극대화</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🎯 맞춤 핏</h3>
+                    <p>9가지 핏 옵션으로 모든 체형과 스타일에 완벽 매칭</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FRESH VENT. 프리미엄 애슬레저 브랜드의 새로운 기준.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 네비게이션 기능
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.collection-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 활성 상태 업데이트
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    
+                    // 섹션 표시/숨김
+                    sections.forEach(section => {
+                        if (category === 'all' || section.id === category) {
+                            section.style.display = 'block';
+                            section.style.animation = 'fadeIn 0.5s ease-in';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 핏 버튼 기능
+            const fitButtons = document.querySelectorAll('.fit-btn');
+            const fitDetails = document.getElementById('fit-details');
+            
+            fitButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 활성 상태 업데이트
+                    fitButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const fit = this.dataset.fit;
+                    updateFitDetails(fit);
+                });
+            });
+            
+            // 제품 카드 호버 효과
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // 컬러 스와치 클릭 효과
+            const colorSwatches = document.querySelectorAll('.color-swatch');
+            colorSwatches.forEach(swatch => {
+                swatch.addEventListener('click', function() {
+                    // 같은 제품 내의 다른 스와치 비활성화
+                    const siblings = this.parentElement.querySelectorAll('.color-swatch');
+                    siblings.forEach(s => s.style.transform = 'scale(1)');
+                    
+                    // 클릭된 스와치 강조
+                    this.style.transform = 'scale(1.2)';
+                    this.style.boxShadow = '0 0 10px rgba(102, 126, 234, 0.5)';
+                    
+                    // 제품 이미지 업데이트 시뮬레이션
+                    const productImage = this.closest('.product-card').querySelector('.product-image');
+                    productImage.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                    
+                    setTimeout(() => {
+                        productImage.style.background = 'linear-gradient(45deg, #f8f9fa, #e9ecef)';
+                        this.style.boxShadow = 'none';
+                    }, 1000);
+                });
+            });
+            
+            // 스크롤 애니메이션
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(50px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        });
+        
+        function updateFitDetails(fit) {
+            const fitDetails = document.getElementById('fit-details');
+            let content = '';
+            
+            switch(fit) {
+                case 'tapered':
+                    content = `
+                        <div class="size-chart">
+                            <h3>TAPERED 핏 - 여성 전용</h3>
+                            <p><strong>개발 포인트:</strong> 가볍고 여성스럽게</p>
+                            <div class="fabric-info">
+                                <div class="fabric-title">특징</div>
+                                <div class="fabric-details">
+                                    • 세련된 테이퍼드 룩과 기능성이 만나 탄생<br>
+                                    • 클래식한 디자인으로 다양한 스타일링 가능<br>
+                                    • 허리: 듬벅도 오비(허벅도 든 시간상), 내부 스트링 없음 → 면가 적적화/면안함
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'semi-wide':
+                    content = `
+                        <div class="size-chart">
+                            <h3>SEMI WIDE 핏</h3>
+                            <div class="fabric-info">
+                                <div class="fabric-title">ACTIVE WELLNESS의 세미와이드</div>
+                                <div class="fabric-details">
+                                    • 가벼움: 편안한 기능적 컷으로<br>
+                                    • 창단: 스프레티쉬 스포티시 160-180g 줄기 라이벌 응답<br>
+                                    • 실루엣: 허벅지 여유→ 무림 23-24cm 세미와이드<br>
+                                    • 가벼움: Studio→Street 어울 증길 보인 세미와이드
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'parachute':
+                    content = `
+                        <div class="size-chart">
+                            <h3>PARACHUTE 핏 - 와이드</h3>
+                            <div class="fabric-info">
+                                <div class="fabric-title">벌룬팬츠 / 커브드 팬츠</div>
+                                <div class="fabric-details">
+                                    • 와이드 핏에서 입체적인 볼륨 실루엣을 더한 벌룬/커브드 팬츠로 확장<br>
+                                    • Barrel Leg fit을 자연스럽게 연출할 수 있도록 디테일/절개/패턴 사용<br>
+                                    • 트렌디하고 독특한 실루엣으로 스타일 포인트
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'straight':
+                    content = `
+                        <div class="size-chart">
+                            <h3>STRAIGHT 핏 - 와이드</h3>
+                            <div class="fabric-info">
+                                <div class="fabric-title">CASUAL COMMUTE의 세미와이드</div>
+                                <div class="fabric-details">
+                                    • 가벼움: 무거원 공직을을 신분들<br>
+                                    • 창단: 시내 토록/스프레티 170-194g 드레이프 각도<br>
+                                    • 실루엣: 허벅지 허엽 스프레티드, 무림 22-23cm(울림), 크라승 라압<br>
+                                    • 가벼움: 시즈출 토답곡영려곤→정팩업 세미와이드
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                default:
+                    content = `
+                        <div class="size-chart">
+                            <h3>${fit.toUpperCase()} 핏</h3>
+                            <div class="fabric-info">
+                                <div class="fabric-title">핏 특징</div>
+                                <div class="fabric-details">
+                                    선택하신 핏에 대한 상세 정보가 업데이트됩니다.
+                                </div>
+                            </div>
+                        </div>
+                    `;
+            }
+            
+            fitDetails.innerHTML = content;
+            fitDetails.style.opacity = '0';
+            setTimeout(() => {
+                fitDetails.style.opacity = '1';
+            }, 100);
+        }
+        
+        // 로딩 애니메이션 효과
+        function showLoading(element) {
+            element.innerHTML = '<div class="loading"></div> 로딩 중...';
+            setTimeout(() => {
+                element.innerHTML = '완료!';
+            }, 2000);
+        }
+        
+        // CSS 애니메이션 추가
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes slideIn {
+                from { transform: translateX(-100%); }
+                to { transform: translateX(0); }
+            }
+            
+            .fade-in {
+                animation: fadeIn 0.6s ease-out;
+            }
+            
+            .slide-in {
+                animation: slideIn 0.5s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
